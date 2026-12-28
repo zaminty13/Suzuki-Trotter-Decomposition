@@ -1,0 +1,57 @@
+# Local environments and build artifacts
+.venv/
+venv/
+env/
+.tox/
+build/
+dist/
+*.egg-info/
+
+# Caches and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.mplcache/
+.coverage*
+htmlcov/
+.ipynb_checkpoints/
+
+# Credentials and private IBM Runtime exports
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.qiskit/
+qiskit-ibm.json
+credentials.json
+apikey.json
+api_key.txt
+secrets.*
+submission.json
+execution.json
+hardware_real/
+raw_counts.csv
+processed.csv
+!/data/hardware/raw_counts.csv
+!/data/hardware/processed.csv
+
+# Keep original job folders, local reruns and course notes private.
+results/
+PROJECT_HANDOFF.md
+
+# Editor and system files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.temp
+*.bak
+*.log
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
