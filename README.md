@@ -50,7 +50,7 @@ $$
 P_1(t)=\frac{16J^2}{16J^2+\Delta^2}\sin^2(\Omega t).
 $$
 
-In this sector $P_0=1-P_1$. When $J=\Delta=0$, the initial state is stationary. At resonance, $P_1=\sin^2(2Jt)$, so for $J>0$ the excitation first transfers completely at $Jt=\pi/4$ and returns at $\pi/2$. The [analytical detuning curves](figures/local/02_detuning.png) show how the maximum transfer falls from 100% to 80%, 50% and 20% for $\Delta/J=0,2,4,8$.
+In this sector $P_0=1-P_1$. When $J=\Delta=0$, the initial state is stationary. At resonance, $P_1=\sin^2(2Jt)$, so for positive $J$ the excitation first transfers completely at $Jt=\pi/4$ and returns at $\pi/2$. The [analytical detuning curves](figures/local/02_detuning.png) show how the maximum transfer falls from 100% to 80%, 50% and 20% for $\Delta/J=0,2,4,8$.
 
 ## First-order Suzuki–Trotter circuit
 
@@ -78,14 +78,14 @@ Each vertical connection denotes one two-qubit gate. At resonance $B=0$. With no
 
 [`theory.py`](theory.py) computes the **exact** reference by applying `scipy.linalg.expm` to the full $4\times4$ Hamiltonian. [`simulation.py`](simulation.py) uses the [Aer statevector simulator](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html) without a noise model. The **ideal** distribution comes from the statevector immediately before measurement. The **sampled** distribution comes from 1,024 shots of the same circuit.
 
-The grid fixes $J=1$ and crosses four detunings $\Delta/J\in\{0,2,4,8\}$ with four step counts $r\in\{1,2,4,8\}$ and 65 times $Jt=k\pi/128$ for $k=0,\ldots,64$. This gives **1,040 combinations** and **1,064,960 simulated shots**. Each 65-circuit batch uses seed $520+65b$, where $b$ is the zero-based batch index with step count varying fastest. The [sweep CSV](data/local_sweep.csv) records the seed and time index for each circuit.
+The grid fixes $J=1$ and crosses four detunings $\Delta/J\in\lbrace 0,2,4,8\rbrace$ with four step counts $r\in\lbrace 1,2,4,8\rbrace$ and 65 times $Jt=k\pi/128$ for $k=0,\ldots,64$. This gives **1,040 combinations** and **1,064,960 simulated shots**. Each 65-circuit batch uses seed $520+65b$, where $b$ is the zero-based batch index with step count varying fastest. The [sweep CSV](data/local_sweep.csv) records the seed and time index for each circuit.
 
 ![At detuning four, ideal Aer transfer approaches the exact curve as the step count rises from one to eight.](figures/local/03_convergence.png)
 
 For any two distributions, the total variation distance (TVD) over all four bitstrings is
 
 $$
-D(p,q)=\frac{1}{2}\sum_{x\in\{00,01,10,11\}}\lvert p_x-q_x\rvert.
+D(p,q)=\frac{1}{2}\sum_{x\in\lbrace 00,01,10,11\rbrace}\lvert p_x-q_x\rvert.
 $$
 
 The table averages each distance over all 65 times at $\Delta/J=4$, with equal weight per time.
